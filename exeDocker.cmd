@@ -1,5 +1,5 @@
 :: set docker settings
-SET DOCKER_USER=oislen
+SET DOCKER_USER=kgnavac
 SET DOCKER_REPO=littlelemondjango
 SET DOCKER_TAG=latest
 SET DOCKER_IMAGE=%DOCKER_USER%/%DOCKER_REPO%:%DOCKER_TAG%
