@@ -94,9 +94,6 @@ The underlying data model present in the Little Lemon Restaurant Web App is disp
 
 ![Entity Relationship Diagram](doc/data_model.jpg)
 
-For a more detailed account of each column in the dataset see the data dictionary:
-
-* https://github.com/oislen/LittleLemon/blob/main/doc/data_dictionary.xlsx
 
 ## REST API Endpoints
 
@@ -120,22 +117,15 @@ Authentication tokens can be obtained through the Djoser / Simple JWT routes (`/
 
 ### Docker
 
-The latest version of the Little Lemon Web App can be found as a [docker](https://www.docker.com/) image on dockerhub here:
 
-* https://hub.docker.com/repository/docker/oislen/littlelemondjango/general
-
-The image can be pulled from dockerhub using the following command:
-
-```
-docker pull oislen/littlelemondjango:latest
 ```
 
 The Little Lemon Web App can then be started using the following commands and the docker image:
 
 ```
 docker network create littlelemon
-docker run --name littlelemondjango --network littlelemon --publish 8000:8000 --workdir /home/user/LittleLemonDjango/littlelemon --memory 6g --shm-size 512m --rm oislen/littlelemondjango:latest uv run python manage.py runserver 0.0.0.0:8000
-docker run --name llm --network littlelemon --publish 8585:8585 --workdir /home/user/LittleLemonDjango/mcp --env DJANGO_API_URL=http://littlelemondjango:8000/api --rm oislen/littlelemondjango:latest uv run python mcp_server.py
+docker run --name littlelemondjango --network littlelemon --publish 8000:8000 --workdir /home/user/LittleLemonDjango/littlelemon --memory 6g --shm-size 512m --rm kgnavac/littlelemondjango:latest uv run python manage.py runserver 0.0.0.0:8000
+docker run --name llm --network littlelemon --publish 8585:8585 --workdir /home/user/LittleLemonDjango/mcp --env DJANGO_API_URL=http://littlelemondjango:8000/api --rm kgnavac/littlelemondjango:latest uv run python mcp_server.py
 ```
 
 Once the web app is running, navigate to localhost:8000 in your preferred browser
