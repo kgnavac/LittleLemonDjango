@@ -4,7 +4,7 @@ services:
   # 1. Main Django Web Application Engine
   littlelemondjango:
     container_name: lld
-    image: oislen/littlelemondjango:latest
+    image: kgnavac/littlelemondjango:latest
     networks:
       - littlelemon
     ports:
@@ -20,7 +20,7 @@ services:
   # 2. Parallel Model Context Protocol (MCP) Server Container
   mcp-server:
     container_name: llm
-    image: oislen/littlelemondjango:latest
+    image: kgnavac/littlelemondjango:latest
     networks:
       - littlelemon
     ports:
